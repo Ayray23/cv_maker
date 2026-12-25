@@ -233,3 +233,23 @@
 .template-compact .mini-resume{padding-top:7px}
 .template-compact .mini-body{gap:3px}
 .template-compact .mini-body i{height:1px}
+
+.cv-health-card{margin-top:17px;padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.cv-health-head{display:flex;align-items:center;gap:10px}
+.cv-health-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:8px;background:var(--green-soft);color:var(--green)}
+.cv-health-head>div{flex:1;min-width:0}
+.cv-health-head h3{margin:3px 0;font:700 13px Manrope,sans-serif}
+.cv-health-head p{margin:0;color:#8b9189;font-size:9px}
+.cv-health-score{font:800 18px Manrope,sans-serif;color:var(--green)}
+.cv-health-score small{font-size:9px;color:#939a91;font-weight:600}
+.cv-health-track{height:5px;margin:12px 0;border-radius:10px;background:#edf0eb;overflow:hidden}
+.cv-health-track span{display:block;height:100%;border-radius:10px;background:var(--green);transition:width .2s}
+.cv-health-list{display:grid;gap:9px}
+.cv-health-item{display:flex;align-items:flex-start;gap:8px}
+.cv-health-item svg{flex:0 0 auto;margin-top:1px}
+.cv-health-item strong{display:block;color:var(--ink);font-size:9px;font-weight:650}
+.cv-health-item p{margin:3px 0 0;color:#858c83;font-size:9px;line-height:1.5}
+.cv-health-ok{color:#65916d}.cv-health-missing{color:#b58b4e}
+.cv-health-note{display:flex;align-items:flex-start;gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);color:#899087;font-size:8px;line-height:1.5}
+.cv-health-note svg{flex:0 0 auto;margin-top:1px}
+.dark-mode .cv-health-track{background:#343d35}
