@@ -1,10 +1,18 @@
 {
-  "name": "CVForge — Shape your next chapter",
+  "name": "CVForge — Create a CV that moves you forward",
   "short_name": "CVForge",
-  "description": "Create a polished CV with clear, upfront pricing.",
+  "description": "Build, edit and preview a professional CV. Save securely and export polished PDFs.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#f8f8f5",
-  "theme_color": "#f8f8f5",
-  "icons": []
+  "theme_color": "#427b61",
+  "icons": [
+    {
+      "src": "/icons/cvforge-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

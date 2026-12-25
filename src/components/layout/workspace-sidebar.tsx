@@ -9,7 +9,7 @@ export function WorkspaceSidebar({ documents, activeId, onSelect, onCreate, onDe
       <div className="sidebar-heading">WORKSPACE</div>
       <a className="side-item selected" href="#editor"><FileText size={17} /><span>My documents</span><span className="side-badge">{documents.length}</span></a>
       <a className="side-item" href="#templates"><LayoutTemplate size={17} /><span>Templates</span></a>
-      <a className="side-item" href="#pricing"><Sparkles size={17} /><span>Premium features</span><span className="tiny-sparkle"><Sparkles size={13} /></span></a>
+      <a className="side-item" href="#templates"><Sparkles size={17} /><span>All designs unlocked</span><span className="tiny-sparkle"><Sparkles size={13} /></span></a>
       <div className="sidebar-divider" />
       <div className="sidebar-heading documents-heading">YOUR DOCUMENTS <button className="mini-add" onClick={onCreate} aria-label="Create a new CV"><Plus size={16} /></button></div>
       {documents.map((document) => <div className={document.id === activeId ? "document-item current" : "document-item"} key={document.id}>

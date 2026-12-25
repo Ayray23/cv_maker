@@ -4,6 +4,7 @@ export type CvTemplate = {
   style: string;
   special: boolean;
   description: string;
+  category: "ATS" | "Modern" | "Creative" | "Technical" | "Academic" | "Executive" | "Corporate" | "Healthcare" | "Graduate" | "European";
 };
 
 export type CvDraft = {
@@ -38,10 +39,42 @@ export type CvDocument = {
 };
 
 export const cvTemplates: CvTemplate[] = [
-  { id: "essential", name: "Essential", style: "template-essential", special: false, description: "Clean & simple" },
-  { id: "editorial", name: "Editorial", style: "template-editorial", special: false, description: "Modern classic" },
-  { id: "monogram", name: "Monogram", style: "template-monogram", special: true, description: "A personal touch" },
-  { id: "atelier", name: "Atelier", style: "template-atelier", special: true, description: "Distinctly yours" },
+  { id: "essential", name: "Essential", style: "template-essential", special: false, description: "Minimal single-column", category: "ATS" },
+  { id: "editorial", name: "Editorial", style: "template-editorial", special: false, description: "Editorial typography and whitespace", category: "Modern" },
+  { id: "monogram", name: "Monogram", style: "template-monogram", special: false, description: "Centered personal identity", category: "Creative" },
+  { id: "atelier", name: "Atelier", style: "template-atelier", special: false, description: "Asymmetric editorial rail", category: "Creative" },
+  { id: "classic", name: "Classic", style: "template-classic", special: false, description: "Traditional chronological CV", category: "ATS" },
+  { id: "tech", name: "Tech", style: "template-tech", special: false, description: "Skills-led technical profile", category: "Technical" },
+  { id: "graduate", name: "Graduate", style: "template-graduate", special: false, description: "Education-first early career", category: "Graduate" },
+  { id: "modern", name: "Modern", style: "template-modern", special: false, description: "Contemporary split header", category: "Modern" },
+  { id: "executive", name: "Executive", style: "template-executive", special: false, description: "Leadership impact and metrics", category: "Executive" },
+  { id: "creative", name: "Creative", style: "template-creative", special: false, description: "Expressive portfolio layout", category: "Creative" },
+  { id: "timeline", name: "Timeline", style: "template-timeline", special: false, description: "Career progression timeline", category: "Modern" },
+  { id: "compact", name: "Compact", style: "template-compact", special: false, description: "Dense, space-efficient layout", category: "ATS" },
+  { id: "nordic", name: "Nordic", style: "template-nordic", special: false, description: "Quiet Scandinavian minimalism", category: "ATS" },
+  { id: "cobalt", name: "Cobalt", style: "template-cobalt", special: false, description: "Bold banner and clear hierarchy", category: "Corporate" },
+  { id: "orbit", name: "Orbit", style: "template-orbit", special: false, description: "Framed executive profile", category: "Executive" },
+  { id: "quantum", name: "Quantum", style: "template-quantum", special: false, description: "Technical sidebar and stack focus", category: "Technical" },
+  { id: "aurora", name: "Aurora", style: "template-aurora", special: false, description: "Creative split-column portfolio", category: "Creative" },
+  { id: "onyx", name: "Onyx", style: "template-onyx", special: false, description: "Dark editorial sidebar", category: "Creative" },
+  { id: "meridian", name: "Meridian", style: "template-meridian", special: false, description: "Balanced two-column profile", category: "Modern" },
+  { id: "vanguard", name: "Vanguard", style: "template-vanguard", special: false, description: "Product and project leadership", category: "Corporate" },
+  { id: "summit", name: "Summit", style: "template-summit", special: false, description: "Right-rail modern composition", category: "Modern" },
+  { id: "stack", name: "Stack", style: "template-stack", special: false, description: "Developer-first skills architecture", category: "Technical" },
+  { id: "dev-terminal", name: "Dev Terminal", style: "template-dev-terminal", special: false, description: "Monospace developer identity", category: "Technical" },
+  { id: "oxford", name: "Oxford", style: "template-oxford", special: false, description: "Serif academic and legal format", category: "Academic" },
+  { id: "heritage", name: "Heritage", style: "template-heritage", special: false, description: "Classic warm-toned structure", category: "Corporate" },
+  { id: "europa", name: "Europa", style: "template-europa", special: false, description: "Structured international CV", category: "European" },
+  { id: "london", name: "London", style: "template-london", special: false, description: "British-style two-page CV", category: "European" },
+  { id: "clinical", name: "Clinical", style: "template-clinical", special: false, description: "Credentials and clinical expertise", category: "Healthcare" },
+  { id: "ledger", name: "Ledger", style: "template-ledger", special: false, description: "Finance and accounting focus", category: "Corporate" },
+  { id: "strategy", name: "Strategy", style: "template-strategy", special: false, description: "Consulting and quantified impact", category: "Executive" },
+  { id: "product", name: "Product", style: "template-product", special: false, description: "Product management outcomes", category: "Corporate" },
+  { id: "career-change", name: "Career Change", style: "template-career-change", special: false, description: "Transferable skills first", category: "Modern" },
+  { id: "academic", name: "Academic", style: "template-academic", special: false, description: "Research, teaching and publications", category: "Academic" },
+  { id: "portfolio", name: "Portfolio", style: "template-portfolio", special: false, description: "Project showcase for creatives", category: "Creative" },
+  { id: "photo-profile", name: "Photo Profile", style: "template-photo-profile", special: false, description: "Optional photo-friendly profile", category: "Modern" },
+  { id: "split-rail", name: "Split Rail", style: "template-split-rail", special: false, description: "Strong sidebar and main content", category: "Modern" },
 ];
 
 export const initialCvDraft: CvDraft = {
