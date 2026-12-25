@@ -20,9 +20,9 @@ const textOf = (draft: CvDraft) => [draft.fullName,draft.role,draft.email,draft.
 const saveText = (filename: string, value: string) => { const url = URL.createObjectURL(new Blob([value], { type: "text/plain;charset=utf-8" })); const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url); };
 
 function mapImportedText(raw: string, current: CvDraft): CvDraft {
-  const lines = raw.split(/\\r?\\n/).map((line) => line.trim()).filter(Boolean);
-  const email = raw.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i)?.[0] ?? current.email;
-  const phone = raw.match(/(?:\\+?\\d[\\d ()-]{7,}\\d)/)?.[0] ?? current.phone;
+  const lines = raw.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const email = raw.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0] ?? current.email;
+  const phone = raw.match(/(?:\+?\d[\d ()-]{7,}\d)/)?.[0] ?? current.phone;
   const headings: Record<string, RegExp> = {
     profile: /^(profile|summary|objective|professional summary)$/i,
     experience: /^(experience|work experience|employment|professional experience)$/i,
@@ -39,25 +39,25 @@ function mapImportedText(raw: string, current: CvDraft): CvDraft {
     const result: string[] = [];
     for (const line of lines.slice(index + 1)) {
       if (allHeadings.some((pattern) => pattern.test(line.replace(/[:：]$/, "")))) break;
-      result.push(line.replace(/^[•●▪*-]\\s*/, ""));
+      result.push(line.replace(/^[•●▪*-]\s*/, ""));
     }
     return result;
   };
   const isHeading = (line: string) => allHeadings.some((pattern) => pattern.test(line.replace(/[:：]$/, "")));
-  const name = lines.find((line) => line.length < 65 && !isHeading(line) && !line.includes("@") && !/^https?:/i.test(line) && !/\\d{4}/.test(line)) ?? current.fullName;
+  const name = lines.find((line) => line.length < 65 && !isHeading(line) && !line.includes("@") && !/^https?:/i.test(line) && !/\d{4}/.test(line)) ?? current.fullName;
   const headingIndex = lines.findIndex((line) => headings.profile.test(line.replace(/[:：]$/, "")));
   const summaryLines = headingIndex >= 0 ? section("profile").slice(0, 5) : lines.filter((line) => line !== name && !line.includes("@")).slice(1, 4);
   const skillLines = section("skills");
   const importedSkills = skillLines.flatMap((line) => line.split(/[,;|•]/)).map((x) => x.trim()).filter(Boolean).slice(0, 35).join(", ");
   const experienceLines = section("experience");
-  const datePattern = /(?:19|20)\\d{2}\\s*(?:[-–—]|to)\\s*(?:present|current|(?:19|20)\\d{2})/i;
+  const datePattern = /(?:19|20)\d{2}\s*(?:[-–—]|to)\s*(?:present|current|(?:19|20)\d{2})/i;
   const importedExperiences = experienceLines.length ? [{
     id: crypto.randomUUID(),
     role: experienceLines[0].slice(0, 100),
     company: experienceLines[1] && !datePattern.test(experienceLines[1]) ? experienceLines[1].slice(0, 100) : "",
     location: "",
     dates: experienceLines.find((line) => datePattern.test(line)) ?? "",
-    highlights: experienceLines.slice(2).join("\\n").slice(0, 5000),
+    highlights: experienceLines.slice(2).join("\n").slice(0, 5000),
   }] : [];
   const educationLines = section("education");
   const importedEducations = educationLines.length ? [{
@@ -69,12 +69,12 @@ function mapImportedText(raw: string, current: CvDraft): CvDraft {
   }] : [];
   const projectLines = section("projects");
   const importedProjects = projectLines.length ? [{
-    id: crypto.randomUUID(), name: projectLines[0].slice(0, 120), link: projectLines.find((line) => /^https?:\\/\\//i.test(line)) ?? "",
-    description: projectLines.filter((line) => !/^https?:\\/\\//i.test(line)).slice(1).join(" ").slice(0, 2000),
+    id: crypto.randomUUID(), name: projectLines[0].slice(0, 120), link: projectLines.find((line) => /^https?:\/\//i.test(line)) ?? "",
+    description: projectLines.filter((line) => !/^https?:\/\//i.test(line)).slice(1).join(" ").slice(0, 2000),
   }] : [];
   const certificationLines = section("certifications");
   const importedCertifications = certificationLines.map((line) => ({ id: crypto.randomUUID(), name: line.slice(0, 150), issuer: "", date: "" })).slice(0, 15);
-  const role = lines.find((line) => line !== name && line.length < 90 && !isHeading(line) && !line.includes("@") && !/\\d{4}/.test(line)) ?? current.role;
+  const role = lines.find((line) => line !== name && line.length < 90 && !isHeading(line) && !line.includes("@") && !/\d{4}/.test(line)) ?? current.role;
   return {
     ...current,
     fullName: current.fullName || name,
