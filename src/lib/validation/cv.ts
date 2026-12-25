@@ -22,7 +22,7 @@ export const cvDraftSchema = z.object({
 export const resumeSchema = z.object({
   id: z.string().uuid(),
   title: z.string().trim().min(1).max(120),
-  templateId: z.enum(["essential", "editorial", "monogram", "atelier", "classic", "tech", "graduate", "modern", "executive", "creative", "timeline", "compact"]),
+  templateId: z.enum(["essential", "editorial", "monogram", "atelier", "classic", "tech", "graduate", "modern", "executive", "creative", "timeline", "compact", "nordic", "cobalt", "orbit", "quantum", "aurora", "onyx", "meridian", "vanguard", "summit", "stack", "dev-terminal", "oxford", "heritage", "europa", "london", "clinical", "ledger", "strategy", "product", "career-change", "academic", "portfolio", "photo-profile", "split-rail"]),
   draft: cvDraftSchema,
   updatedAt: z.string().datetime().optional(),
 }).strict();
