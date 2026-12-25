@@ -6,6 +6,7 @@ import { CvDetailsForm } from "@/components/editor/cv-details-form";
 import { ResumePreview } from "@/components/editor/resume-preview";
 import { TemplatePicker } from "@/components/editor/template-picker";
 import { CvHealthCheck } from "@/components/editor/cv-health-check";
+import { CareerStudio } from "@/components/editor/career-studio";
 type Props = { document: CvDocument; saveStatus: string; onDraftChange: (draft: CvDraft) => void; onTitleChange: (title: string) => void; onTemplateChange: (templateId: string) => void };
 export function CvEditor({ document, saveStatus, onDraftChange, onTitleChange, onTemplateChange }: Props) {
   const { draft } = document;
@@ -37,7 +38,8 @@ export function CvEditor({ document, saveStatus, onDraftChange, onTitleChange, o
           <TemplatePicker templates={cvTemplates} selectedId={selectedId} onSelect={(templateId) => { setSelectedId(templateId); onTemplateChange(templateId); }} />
           <CvDetailsForm draft={draft} onChange={onDraftChange} />
           <CvHealthCheck draft={draft} />
-          <div className="form-footer"><span className="edit-note"><Check size={13} /> Editing is always free</span><div className="footer-right"><button className="continue-button" onClick={handleDownload} disabled={downloading}><Download size={15} /><span>{downloading ? "Preparing PDF…" : selectedTemplate.special ? "Continue to checkout" : "Download PDF"}</span><ArrowRight size={16} /></button></div></div>
+          <CareerStudio draft={draft} onDraftChange={onDraftChange} onTemplateChange={(templateId) => { setSelectedId(templateId); onTemplateChange(templateId); }} />
+          <div className="form-footer"><span className="edit-note"><Check size={13} /> Editing is always free</span><div className="footer-right"><button className="continue-button" onClick={handleDownload} disabled={downloading}><Download size={15} /><span>{downloading ? "Preparing PDF…" : "Download PDF"}</span><ArrowRight size={16} /></button></div></div>
           {notice && <div className="notice" role="status"><BadgeCheck size={16} /><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss message">×</button></div>}
         </div>
         <ResumePreview draft={draft} template={selectedTemplate} visible={previewVisible} />
