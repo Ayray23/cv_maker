@@ -100,3 +100,108 @@
 .cloud-error,.cloud-unconfigured{color:#8b7046}
 .dark-mode .pricing-card.premium{background:linear-gradient(145deg,var(--surface),#263329)}
 @media(max-width:640px){.pricing-section{margin-top:35px;padding:18px 14px}.pricing-heading h2{font-size:19px}.pricing-grid{grid-template-columns:1fr}.pricing-card{padding:17px}.pricing-card-top p{min-height:0}.cloud-status-banner{padding:9px 14px;font-size:9px;line-height:1.5;text-align:center}}
+
+
+/* CVForge design library — original layout families, not colour-only variants. */
+.template-search{height:38px;display:flex;align-items:center;gap:9px;padding:0 11px;margin:12px 0 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:#929990}
+.template-search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:500 10px 'DM Sans',sans-serif}
+.template-filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 11px;scrollbar-width:thin}
+.template-filter{flex:0 0 auto;border:1px solid var(--line);border-radius:20px;padding:5px 9px;background:var(--surface);color:#777f76;font:600 8px 'DM Sans',sans-serif;cursor:pointer}
+.template-filter.active{border-color:var(--green);background:var(--green-soft);color:var(--green-dark)}
+.mini-layout-mark{position:absolute;bottom:4px;right:5px;font:700 5px 'DM Sans',sans-serif;letter-spacing:.4px;color:#a0a69e;text-transform:uppercase}
+.template-empty{grid-column:1/-1;display:grid;justify-items:center;gap:6px;padding:28px 12px;border:1px dashed var(--line);border-radius:9px;color:#899188;text-align:center;font-size:10px}
+.template-empty strong{color:var(--ink);font-size:11px}
+.template-empty span{font-size:9px}
+.dark-mode .template-search,.dark-mode .template-filter{border-color:#394139}
+.dark-mode .template-filter.active{background:#29372d;color:#a8c5ad}
+
+/* Quiet, ATS-first single-column compositions. */
+.template-essential .resume-topline,.template-classic .resume-topline,.template-nordic .resume-topline,.template-london .resume-topline,.template-europa .resume-topline{height:2px;background:#343a36}
+.template-classic .resume-header,.template-london .resume-header{display:block;border-bottom:2px solid #333;padding-bottom:12px}
+.template-classic .resume-contact,.template-london .resume-contact{display:flex;flex-wrap:wrap;gap:8px;text-align:left;margin-top:8px}
+.template-nordic .resume-paper,.template-nordic{font-family:Arial,sans-serif}
+.template-nordic .resume-header{border:0;padding-bottom:8px}
+.template-nordic .resume-header h3{font-size:23px;letter-spacing:-1px}
+.template-nordic .resume-section h4{color:#557d91;border-bottom:1px solid #dce7ec;padding-bottom:4px}
+.template-heritage .resume-header h3,.template-oxford .resume-header h3,.template-academic .resume-header h3{font-family:Georgia,serif}
+.template-heritage .resume-topline{background:#8c694d}
+.template-heritage .resume-section h4{color:#8c694d;font-family:Georgia,serif}
+.template-oxford .resume-topline,.template-academic .resume-topline{background:#702f42}
+.template-oxford .resume-header,.template-academic .resume-header{display:block;text-align:center}
+.template-oxford .resume-contact,.template-academic .resume-contact{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;text-align:center;margin-top:7px}
+.template-oxford .resume-section h4,.template-academic .resume-section h4{color:#702f42;border-bottom:1px solid #d8c6ca;padding-bottom:4px}
+
+/* Full-width banner and executive header compositions. */
+.template-cobalt .resume-header,.template-orbit .resume-header,.template-executive .resume-header,.template-vanguard .resume-header{margin:-30px -31px 15px;padding:25px 31px 18px;background:#203d59;border:0;color:white}
+.template-cobalt .resume-header h3,.template-orbit .resume-header h3,.template-executive .resume-header h3,.template-vanguard .resume-header h3{color:white}
+.template-cobalt .resume-header>div:first-child>p,.template-orbit .resume-header>div:first-child>p,.template-executive .resume-header>div:first-child>p,.template-vanguard .resume-header>div:first-child>p{color:#d5e2ed}
+.template-cobalt .resume-contact,.template-orbit .resume-contact,.template-executive .resume-contact,.template-vanguard .resume-contact{color:#e3ebf1}
+.template-cobalt .resume-topline,.template-orbit .resume-topline,.template-executive .resume-topline,.template-vanguard .resume-topline{height:4px;background:#d1a75f}
+.template-orbit .resume-header{background:#17283a}
+.template-orbit .resume-header h3{font-family:Georgia,serif;font-size:22px}
+.template-executive .resume-header{background:#282b30}
+.template-executive .resume-section h4{color:#9b7842}
+.template-vanguard .resume-header{background:#344b5d}
+.template-vanguard .resume-section h4{color:#537b91}
+
+/* Left-rail layouts: the content is reflowed into a genuine two-column page. */
+.template-quantum,.template-aurora,.template-onyx,.template-meridian,.template-clinical,.template-stack,.template-split-rail,.template-ledger{display:grid;grid-template-columns:1fr 1.65fr;column-gap:15px;align-content:start}
+.template-quantum .resume-topline,.template-aurora .resume-topline,.template-onyx .resume-topline,.template-meridian .resume-topline,.template-clinical .resume-topline,.template-stack .resume-topline,.template-split-rail .resume-topline,.template-ledger .resume-topline{grid-column:1/-1}
+.template-quantum .resume-header,.template-aurora .resume-header,.template-onyx .resume-header,.template-meridian .resume-header,.template-clinical .resume-header,.template-stack .resume-header,.template-split-rail .resume-header,.template-ledger .resume-header{grid-column:1/-1;display:block;border:0;padding-bottom:10px}
+.template-quantum .resume-contact,.template-aurora .resume-contact,.template-onyx .resume-contact,.template-meridian .resume-contact,.template-clinical .resume-contact,.template-stack .resume-contact,.template-split-rail .resume-contact,.template-ledger .resume-contact{display:flex;flex-wrap:wrap;gap:7px;text-align:left;margin-top:7px}
+.template-quantum .resume-section:nth-of-type(1),.template-quantum .resume-section:nth-of-type(4),.template-quantum .resume-section:nth-of-type(6),.template-aurora .resume-section:nth-of-type(1),.template-aurora .resume-section:nth-of-type(4),.template-aurora .resume-section:nth-of-type(6),.template-onyx .resume-section:nth-of-type(1),.template-onyx .resume-section:nth-of-type(4),.template-onyx .resume-section:nth-of-type(6),.template-meridian .resume-section:nth-of-type(1),.template-meridian .resume-section:nth-of-type(4),.template-meridian .resume-section:nth-of-type(6),.template-clinical .resume-section:nth-of-type(1),.template-clinical .resume-section:nth-of-type(4),.template-clinical .resume-section:nth-of-type(6),.template-stack .resume-section:nth-of-type(1),.template-stack .resume-section:nth-of-type(4),.template-stack .resume-section:nth-of-type(6),.template-split-rail .resume-section:nth-of-type(1),.template-split-rail .resume-section:nth-of-type(4),.template-split-rail .resume-section:nth-of-type(6),.template-ledger .resume-section:nth-of-type(1),.template-ledger .resume-section:nth-of-type(4),.template-ledger .resume-section:nth-of-type(6){grid-column:1}
+.template-quantum .resume-section:nth-of-type(2),.template-quantum .resume-section:nth-of-type(3),.template-quantum .resume-section:nth-of-type(5),.template-aurora .resume-section:nth-of-type(2),.template-aurora .resume-section:nth-of-type(3),.template-aurora .resume-section:nth-of-type(5),.template-onyx .resume-section:nth-of-type(2),.template-onyx .resume-section:nth-of-type(3),.template-onyx .resume-section:nth-of-type(5),.template-meridian .resume-section:nth-of-type(2),.template-meridian .resume-section:nth-of-type(3),.template-meridian .resume-section:nth-of-type(5),.template-clinical .resume-section:nth-of-type(2),.template-clinical .resume-section:nth-of-type(3),.template-clinical .resume-section:nth-of-type(5),.template-stack .resume-section:nth-of-type(2),.template-stack .resume-section:nth-of-type(3),.template-stack .resume-section:nth-of-type(5),.template-split-rail .resume-section:nth-of-type(2),.template-split-rail .resume-section:nth-of-type(3),.template-split-rail .resume-section:nth-of-type(5),.template-ledger .resume-section:nth-of-type(2),.template-ledger .resume-section:nth-of-type(3),.template-ledger .resume-section:nth-of-type(5){grid-column:2}
+.template-quantum .resume-topline,.template-stack .resume-topline{background:#1c354b}
+.template-quantum .resume-section h4,.template-stack .resume-section h4{color:#168f9a}
+.template-aurora .resume-topline{background:#7d5c8e}
+.template-aurora .resume-section h4{color:#8b6098}
+.template-onyx .resume-topline{background:#24272d}
+.template-onyx .resume-section h4{color:#9b814b}
+.template-onyx .resume-header{background:#24272d;color:white;margin:-30px -31px 14px;padding:22px 31px 15px}
+.template-onyx .resume-header h3{color:white}
+.template-onyx .resume-header>div:first-child>p,.template-onyx .resume-contact{color:#d0d2d6}
+.template-meridian .resume-topline{background:#9bc3d4}
+.template-meridian .resume-section h4{color:#4e7d92}
+.template-clinical .resume-topline{background:#267d7a}
+.template-clinical .resume-section h4{color:#267d7a}
+.template-ledger .resume-topline{background:#536c5a}
+.template-ledger .resume-section h4{color:#536c5a}
+
+/* Right-rail, timeline, terminal and profession-led layouts. */
+.template-summit,.template-product{display:grid;grid-template-columns:1.65fr 1fr;column-gap:15px;align-content:start}
+.template-summit .resume-topline,.template-product .resume-topline,.template-summit .resume-header,.template-product .resume-header{grid-column:1/-1}
+.template-summit .resume-section:nth-of-type(1),.template-summit .resume-section:nth-of-type(4),.template-summit .resume-section:nth-of-type(6),.template-product .resume-section:nth-of-type(1),.template-product .resume-section:nth-of-type(4),.template-product .resume-section:nth-of-type(6){grid-column:1}
+.template-summit .resume-section:nth-of-type(2),.template-summit .resume-section:nth-of-type(3),.template-summit .resume-section:nth-of-type(5),.template-product .resume-section:nth-of-type(2),.template-product .resume-section:nth-of-type(3),.template-product .resume-section:nth-of-type(5){grid-column:2}
+.template-summit .resume-topline{background:#176e66}
+.template-summit .resume-section h4{color:#176e66}
+.template-product .resume-topline{background:#476b86}
+.template-product .resume-section h4{color:#476b86}
+.template-dev-terminal .resume-header{background:#182c2b;margin:-30px -31px 15px;padding:24px 31px 17px;border:0}
+.template-dev-terminal .resume-header h3{color:#9de2a5;font-family:monospace;letter-spacing:-1px}
+.template-dev-terminal .resume-header>div:first-child>p,.template-dev-terminal .resume-contact{color:#c1d6c5}
+.template-dev-terminal .resume-topline{background:#7ee08e}
+.template-dev-terminal .resume-section h4{font-family:monospace;color:#23844c;letter-spacing:.5px}
+.template-timeline .resume-section{border-left:2px solid #b8c7d5;padding-left:12px;margin-left:4px;position:relative}
+.template-timeline .resume-section:before{content:"";position:absolute;left:-6px;top:1px;width:8px;height:8px;border-radius:50%;background:#577c9a}
+.template-timeline .resume-topline{background:#577c9a}
+.template-strategy .resume-topline{background:#7b343b}
+.template-strategy .resume-section h4{color:#7b343b;border-bottom:1px solid #e7d9d9;padding-bottom:4px}
+.template-career-change .resume-header{border-bottom:2px solid #62836e}
+.template-career-change .resume-section:first-of-type{background:#f0f5f1;padding:9px;border-radius:4px}
+.template-portfolio .resume-header h3{font-size:24px;letter-spacing:-1.2px}
+.template-portfolio .resume-section h4{font-size:9px;letter-spacing:1.4px;color:#7e5a86}
+.template-portfolio .resume-topline{height:5px;background:linear-gradient(90deg,#7e5a86,#d19a75)}
+.template-modern .resume-header{border-bottom:2px solid #6b8491}
+.template-modern .resume-section h4{color:#58788a}
+.template-compact .resume-section{margin-top:9px}
+.template-compact .resume-header{padding-bottom:9px}
+.template-compact .resume-section h4{margin-bottom:4px}
+.template-compact .resume-job{margin-bottom:6px}
+.template-graduate .resume-header{border-bottom:2px solid #7e9b87}
+.template-graduate .resume-section h4{color:#668a74}
+.template-photo-profile .resume-header{border-left:4px solid #6989a1;padding-left:12px}
+.template-photo-profile .resume-header h3{font-size:21px}
+.template-creative .resume-header h3{font-family:Georgia,serif;font-size:24px}
+.template-creative .resume-topline{height:5px;background:#9c6b83}
+.template-creative .resume-section h4{color:#9c6b83}
+@media(max-width:640px){.template-filters{margin-right:-2px}.template-search{margin-top:10px}.template-quantum,.template-aurora,.template-onyx,.template-meridian,.template-clinical,.template-stack,.template-split-rail,.template-ledger,.template-summit,.template-product{grid-template-columns:1fr 1.3fr;column-gap:9px}.template-caption small{white-space:normal;line-height:1.2}.mini-layout-mark{font-size:4px}}
