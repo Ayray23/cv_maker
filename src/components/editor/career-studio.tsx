@@ -74,7 +74,7 @@ function mapImportedText(raw: string, current: CvDraft): CvDraft {
   }] : [];
   const certificationLines = section("certifications");
   const importedCertifications = certificationLines.map((line) => ({ id: crypto.randomUUID(), name: line.slice(0, 150), issuer: "", date: "" })).slice(0, 15);
-  const role = lines.find((line) => line !== name && line.length < 90 && !isHeading(line) && !line.includes("@") && !/\d{4}/.test(line)) ?? current.role;
+  const role = lines.find((line) => line !== name && line.length < 90 && !isHeading(line) && !line.includes("@") && !/[+]?\d[\d ()-]{7,}\d/.test(line) && !/\d{4}/.test(line)) ?? current.role;
   return {
     ...current,
     fullName: current.fullName || name,
