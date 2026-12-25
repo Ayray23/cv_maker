@@ -18,7 +18,7 @@ CVForge includes twelve original, editable layouts across ATS-first, modern, and
 1. Install packages with `npm install`.
 2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY` from the same Supabase project. The secret key is server-only and must never use a `NEXT_PUBLIC_` prefix.
 3. Set `CHROME_EXECUTABLE_PATH` to the installed Chrome/Edge executable. Leave `APP_BASE_URL=http://localhost:3000` for local use.
-4. Apply every SQL migration in `supabase/migrations/` in filename order. This includes the initial schema, immutable CV version snapshots, and checkout reliability changes. Use the Supabase SQL editor or CLI, and confirm all three migrations complete successfully.
+4. Apply every SQL migration in `supabase/migrations/` in filename order. This includes the initial schema, immutable CV version snapshots, and checkout reliability changes. Use the Supabase SQL editor or CLI, and confirm all four migrations complete successfully.
 5. In Supabase Auth, enable email/password and Google OAuth, set the site URL to `http://localhost:3000`, and add `http://localhost:3000/auth/callback` as an allowed redirect URL. Configure production URLs before deployment.
 6. Add the Paystack test secret key to `PAYSTACK_SECRET_KEY`. Set the Paystack callback URL to `http://localhost:3000/payment/callback`. For local webhook testing, expose `/api/payments/webhook` through a trusted HTTPS tunnel and configure that URL in Paystack.
 7. Run `npm run dev` and open `http://localhost:3000`.
