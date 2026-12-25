@@ -5,7 +5,6 @@ import { CvDocument, CvDraft, cvTemplates } from "@/lib/cv";
 import { CvDetailsForm } from "@/components/editor/cv-details-form";
 import { ResumePreview } from "@/components/editor/resume-preview";
 import { TemplatePicker } from "@/components/editor/template-picker";
-import { PricingSection } from "@/components/pricing-section";
 type Props = { document: CvDocument; saveStatus: string; onDraftChange: (draft: CvDraft) => void; onTitleChange: (title: string) => void; onTemplateChange: (templateId: string) => void };
 export function CvEditor({ document, saveStatus, onDraftChange, onTitleChange, onTemplateChange }: Props) {
   const { draft } = document;
@@ -17,18 +16,11 @@ export function CvEditor({ document, saveStatus, onDraftChange, onTitleChange, o
   async function handleDownload() {
     if (downloading) return;
     setNotice("");
-    if (selectedTemplate.special) {
-      setNotice("Premium PDF downloads will be available after Paystack is configured. You can still select, edit, and preview this template.");
-      return;
-    }
     setDownloading(true);
     try {
       const sync = await fetch("/api/resumes", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ resumes: [document] }) });
       if (!sync.ok) throw new Error(sync.status === 401 || sync.status === 503 ? "Sign in and configure Supabase cloud storage before downloading." : "Save this CV before downloading.");
       const response = await fetch("/api/downloads/pdf", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ resumeId: document.id }) });
-      if (response.status === 402) {
-        throw new Error("Your two free PDF downloads have been used. Additional downloads will be available after Paystack checkout is configured.");
-      }
       if (!response.ok) { const result = await response.json() as { error?: string }; throw new Error(result.error || "PDF could not be generated."); }
       const blob = await response.blob(); const href = URL.createObjectURL(blob); const link = window.document.createElement("a");
       link.href = href; link.download = `${(document.title || "CV").replace(/[^a-z0-9_-]+/gi, "-")}.pdf`; link.click(); URL.revokeObjectURL(href);
@@ -48,7 +40,6 @@ export function CvEditor({ document, saveStatus, onDraftChange, onTitleChange, o
         </div>
         <ResumePreview draft={draft} template={selectedTemplate} visible={previewVisible} />
       </div>
-      <PricingSection />
     </section>
   );
 }
