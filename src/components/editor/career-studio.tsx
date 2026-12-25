@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { AlertCircle, ArrowRight, BriefcaseBusiness, Check, ClipboardCheck, Copy, FileText, FileUp, ImagePlus, Lightbulb, MessageSquareText, Sparkles, Target, Upload, WandSparkles, X } from "lucide-react";
-import { CvDraft, CvTemplate, cvTemplates } from "@/lib/cv";
+import { AlertCircle, ArrowRight, Check, ClipboardCheck, Copy, FileText, FileUp, ImagePlus, Lightbulb, MessageSquareText, Sparkles, Target, Upload, WandSparkles, X } from "lucide-react";
+import { CvDraft, cvTemplates } from "@/lib/cv";
 
 type Props = { draft: CvDraft; onDraftChange: (draft: CvDraft) => void; onTemplateChange: (id: string) => void };
 type ToolTab = "reference" | "import" | "match" | "ats" | "letter" | "interview";
@@ -20,17 +20,76 @@ const textOf = (draft: CvDraft) => [draft.fullName,draft.role,draft.email,draft.
 const saveText = (filename: string, value: string) => { const url = URL.createObjectURL(new Blob([value], { type: "text/plain;charset=utf-8" })); const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url); };
 
 function mapImportedText(raw: string, current: CvDraft): CvDraft {
-  const lines = raw.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  const email = raw.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0] ?? current.email;
-  const phone = raw.match(/(?:\+?\d[\d ()-]{7,}\d)/)?.[0] ?? current.phone;
-  const headings = /^(profile|summary|objective|professional summary|experience|work experience|employment|education|academic background|skills|technical skills|projects|certifications|certificates|languages|references)$/i;
-  const name = lines.find((line) => line.length < 65 && !headings.test(line) && !line.includes("@") && !/^https?:/i.test(line) && !/\d{4}/.test(line)) ?? current.fullName;
-  const headingIndex = lines.findIndex((line) => /^(profile|summary|objective|professional summary)$/i.test(line));
-  const summaryLines = headingIndex >= 0 ? lines.slice(headingIndex + 1).filter((line) => !headings.test(line)).slice(0, 4) : lines.slice(2, 5);
-  const skillsIndex = lines.findIndex((line) => /^(skills|technical skills|core competencies)$/i.test(line));
-  const skills = skillsIndex >= 0 ? lines.slice(skillsIndex + 1).filter((line) => !headings.test(line)).slice(0, 5).join(", ") : current.skills;
-  const role = lines.find((line) => line !== name && line.length < 90 && !headings.test(line) && !line.includes("@") && !/\d{4}/.test(line)) ?? current.role;
-  return { ...current, fullName: current.fullName || name, role: current.role || role, email: current.email || email, phone: current.phone || phone, summary: current.summary || summaryLines.join(" ").slice(0, 1200), skills: current.skills || skills, extraSections: current.extraSections.includes("Imported CV notes") ? current.extraSections : [...current.extraSections, "Imported CV notes"], extraContent: { ...current.extraContent, "Imported CV notes": raw.slice(0, 12000) } };
+  const lines = raw.split(/\\r?\\n/).map((line) => line.trim()).filter(Boolean);
+  const email = raw.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i)?.[0] ?? current.email;
+  const phone = raw.match(/(?:\\+?\\d[\\d ()-]{7,}\\d)/)?.[0] ?? current.phone;
+  const headings: Record<string, RegExp> = {
+    profile: /^(profile|summary|objective|professional summary)$/i,
+    experience: /^(experience|work experience|employment|professional experience)$/i,
+    education: /^(education|academic background|qualifications)$/i,
+    skills: /^(skills|technical skills|core competencies|expertise)$/i,
+    projects: /^(projects|selected projects|portfolio)$/i,
+    certifications: /^(certifications|certificates|professional development)$/i,
+    languages: /^(languages|language skills)$/i,
+  };
+  const allHeadings = Object.values(headings);
+  const section = (key: keyof typeof headings) => {
+    const index = lines.findIndex((line) => headings[key].test(line.replace(/[:：]$/, "")));
+    if (index < 0) return [];
+    const result: string[] = [];
+    for (const line of lines.slice(index + 1)) {
+      if (allHeadings.some((pattern) => pattern.test(line.replace(/[:：]$/, "")))) break;
+      result.push(line.replace(/^[•●▪*-]\\s*/, ""));
+    }
+    return result;
+  };
+  const isHeading = (line: string) => allHeadings.some((pattern) => pattern.test(line.replace(/[:：]$/, "")));
+  const name = lines.find((line) => line.length < 65 && !isHeading(line) && !line.includes("@") && !/^https?:/i.test(line) && !/\\d{4}/.test(line)) ?? current.fullName;
+  const headingIndex = lines.findIndex((line) => headings.profile.test(line.replace(/[:：]$/, "")));
+  const summaryLines = headingIndex >= 0 ? section("profile").slice(0, 5) : lines.filter((line) => line !== name && !line.includes("@")).slice(1, 4);
+  const skillLines = section("skills");
+  const importedSkills = skillLines.flatMap((line) => line.split(/[,;|•]/)).map((x) => x.trim()).filter(Boolean).slice(0, 35).join(", ");
+  const experienceLines = section("experience");
+  const datePattern = /(?:19|20)\\d{2}\\s*(?:[-–—]|to)\\s*(?:present|current|(?:19|20)\\d{2})/i;
+  const importedExperiences = experienceLines.length ? [{
+    id: crypto.randomUUID(),
+    role: experienceLines[0].slice(0, 100),
+    company: experienceLines[1] && !datePattern.test(experienceLines[1]) ? experienceLines[1].slice(0, 100) : "",
+    location: "",
+    dates: experienceLines.find((line) => datePattern.test(line)) ?? "",
+    highlights: experienceLines.slice(2).join("\\n").slice(0, 5000),
+  }] : [];
+  const educationLines = section("education");
+  const importedEducations = educationLines.length ? [{
+    id: crypto.randomUUID(),
+    qualification: educationLines[0].slice(0, 150),
+    school: educationLines[1] && !datePattern.test(educationLines[1]) ? educationLines[1].slice(0, 150) : "",
+    dates: educationLines.find((line) => datePattern.test(line)) ?? "",
+    details: educationLines.slice(2).join(" ").slice(0, 2000),
+  }] : [];
+  const projectLines = section("projects");
+  const importedProjects = projectLines.length ? [{
+    id: crypto.randomUUID(), name: projectLines[0].slice(0, 120), link: projectLines.find((line) => /^https?:\\/\\//i.test(line)) ?? "",
+    description: projectLines.filter((line) => !/^https?:\\/\\//i.test(line)).slice(1).join(" ").slice(0, 2000),
+  }] : [];
+  const certificationLines = section("certifications");
+  const importedCertifications = certificationLines.map((line) => ({ id: crypto.randomUUID(), name: line.slice(0, 150), issuer: "", date: "" })).slice(0, 15);
+  const role = lines.find((line) => line !== name && line.length < 90 && !isHeading(line) && !line.includes("@") && !/\\d{4}/.test(line)) ?? current.role;
+  return {
+    ...current,
+    fullName: current.fullName || name,
+    role: current.role || role,
+    email: current.email || email,
+    phone: current.phone || phone,
+    summary: current.summary || summaryLines.join(" ").slice(0, 1200),
+    skills: current.skills || importedSkills,
+    experiences: current.experiences.length ? current.experiences : importedExperiences,
+    educations: current.educations.length ? current.educations : importedEducations,
+    projects: current.projects.length ? current.projects : importedProjects,
+    certifications: current.certifications.length ? current.certifications : importedCertifications,
+    extraSections: current.extraSections.includes("Imported CV notes") ? current.extraSections : [...current.extraSections, "Imported CV notes"],
+    extraContent: { ...current.extraContent, "Imported CV notes": raw.slice(0, 12000) },
+  };
 }
 
 function readinessChecks(draft: CvDraft) {
