@@ -36,7 +36,7 @@ function extractDocx(buffer: Buffer) {
         const localExtraLength = buffer.readUInt16LE(localOffset + 28);
         const start = localOffset + 30 + localNameLength + localExtraLength;
         const data = buffer.subarray(start, start + compressedSize);
-        const xml = (method === 0 ? data : method === 8 ? inflateRawSync(data) : Buffer.alloc(0)).toString("utf8");
+        const xml = (method === 0 ? data : method === 8 ? inflateRawSync(data, { maxOutputLength: 5 * 1024 * 1024 }) : Buffer.alloc(0)).toString("utf8");
         if (!xml) throw new Error("This Word document uses an unsupported compression method.");
         return xmlText(xml);
       }
@@ -62,7 +62,7 @@ function extractPdf(buffer: Buffer) {
   while ((match = streamPattern.exec(source))) {
     const dictionary = match[0].slice(0, match[0].indexOf("stream"));
     if (!/FlateDecode/.test(dictionary)) { streams.push(match[1]); continue; }
-    try { streams.push(inflateSync(Buffer.from(match[1], "latin1")).toString("latin1")); } catch { /* Ignore non-text or unsupported PDF streams. */ }
+    try { streams.push(inflateSync(Buffer.from(match[1], "latin1"), { maxOutputLength: 5 * 1024 * 1024 }).toString("latin1")); } catch { /* Ignore non-text or unsupported PDF streams. */ }
   }
   const pieces: string[] = [];
   for (const stream of streams) {
