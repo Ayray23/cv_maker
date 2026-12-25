@@ -100,7 +100,7 @@ test("accepts every registered CVForge template in saved resume documents", () =
     title: "My CV",
     draft: validDraft,
   };
-  assert.equal(cvTemplates.length, 12);
+  assert.equal(cvTemplates.length, 36);
   for (const template of cvTemplates) {
     assert.equal(resumeSchema.safeParse({ ...base, templateId: template.id }).success, true);
   }
