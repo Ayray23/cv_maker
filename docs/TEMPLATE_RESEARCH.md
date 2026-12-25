@@ -1,44 +1,57 @@
-# CVForge template research
+# CVForge design research and original template library
 
-Research reviewed on 4 November 2026. This document records public template galleries used as design references for the original CVForge template family.
+Research reviewed 26 December 2026. This is a design-pattern review, not a collection of copied template files.
 
-## Galleries reviewed
+## Public galleries reviewed
 
 - Canva — https://www.canva.com/resumes/templates/
-  - Useful patterns: minimalist, professional, modern, corporate, student, creative, and photo-oriented categories.
-  - Canva account search also surfaced personal examples such as a clean software-developer CV and a simple dynamic resume. These were treated as private reference material, not imported or redistributed.
+  - Broad visual inspiration: minimalist, corporate, graduate, creative, photo-led and profession-oriented layouts.
 - FlowCV — https://flowcv.com/resume-templates
-  - Useful patterns: simple, modern, creative, compact, first-job, and photo layouts.
-- Novorésumé — https://novoresume.com/cv-maker
-  - Useful patterns: minimalist, modern, hybrid, executive, traditional, student, IT, and tech-oriented CV structures.
+  - Useful product patterns: searchable template groups, first-job layouts, compact formats, photo/no-photo options, live editing and unrestricted PDF export on its free plan.
+- Novorésumé — https://novoresume.com/resume-templates
+  - Useful patterns: ATS, basic, modern, creative, executive, role and industry examples, and A4/US Letter export.
 - Enhancv — https://enhancv.com/resume-templates/
-  - Useful patterns: single-column, double-column, timeline, executive, creative, compact, and education-first variants.
+  - Useful patterns: single/double column, traditional/modern styles, job and experience filters, reusable sections and content assistance.
 - Kickresume — https://www.kickresume.com/en/templates/resume/
-  - Useful patterns: ATS-friendly, professional, simple, and creative families, with profession-specific examples.
-- Zety — https://zety.com/resume-templates/
-  - Useful patterns: corporate, creative, elegant, modern, professional, simple, and traditional styles, with industry and experience-level filters.
+  - Useful patterns: ATS, creative and profession-based designs, strong visual hierarchy and structured previews.
+- Zety — https://zety.com/resume-templates
+  - Useful patterns: large category catalogue, filters by role, style and experience, and example-led starting points.
 
-## CVForge implementation
+## What CVForge is borrowing (patterns, not assets)
 
-CVForge now contains twelve original layouts:
+- A searchable library with filters by career stage, industry, style and page composition.
+- Distinct information architecture: single-column chronology, education-first, skills-first, left/right rail, executive banner, timeline, academic and portfolio formats.
+- One content model that can be restyled without retyping the CV.
+- A live preview and reliable PDF output.
+- A useful free tier: unlimited editing and watermark-free downloads during the current launch period.
 
-| Template | Category | Access | Design direction |
-|---|---|---|---|
-| Essential | ATS | Free | Minimal single-column |
-| Editorial | Modern | Free | Contemporary classic |
-| Classic | ATS | Free | Traditional, text-first |
-| Tech | Modern | Free | Technical skills emphasis |
-| Graduate | ATS | Free | Early-career clarity |
-| Modern | Modern | Free | Contemporary header treatment |
-| Monogram | Creative | Premium | Personal editorial touch |
-| Atelier | Creative | Premium | Distinctive accent treatment |
-| Executive | Creative | Premium | Refined leadership style |
-| Creative | Creative | Premium | Expressive colour and typography |
-| Timeline | Modern | Premium | Career progression accent |
-| Compact | ATS | Premium | Dense, space-efficient layout |
+## Original CVForge templates
 
-All templates use the shared CV content model and live preview renderer. Selecting a different template does not require re-entering CV details. The template IDs are validated by the API and supported by the same immutable PDF snapshot/export pipeline.
+The current branch introduces an original 36-design family. Names describe CVForge compositions, not copied third-party templates:
 
-## Licensing and ATS note
+- ATS / traditional: Essential, Classic, Nordic, Compact, London, Europa.
+- Graduate / academic: Graduate, Oxford, Academic.
+- Technical: Tech, Quantum, Stack, Dev Terminal.
+- Creative / portfolio: Editorial, Monogram, Atelier, Creative, Aurora, Onyx, Portfolio, Photo Profile.
+- Executive / corporate: Executive, Cobalt, Orbit, Vanguard, Strategy, Ledger, Product.
+- Modern / hybrid: Modern, Timeline, Meridian, Summit, Split Rail, Career Change, Heritage, Clinical.
 
-The implementation uses original CVForge HTML/CSS and shared semantic text content. It does not copy Canva, FlowCV, Novorésumé, Enhancv, Kickresume, or Zety template files, graphics, or proprietary assets. The category labels describe layout intent, not a certification or guarantee that every employer's ATS will parse every exported document. The ATS-oriented designs use conventional headings and selectable text; applicants should follow each employer's requested format.
+All templates are free in the temporary launch mode. Existing CV content remains compatible with template switching.
+
+## ATS and licensing guardrails
+
+CVForge does not copy or redistribute Canva, FlowCV, Novorésumé, Enhancv, Kickresume or Zety source files, artwork or proprietary templates. The layouts are original CSS/HTML compositions informed by high-level design patterns.
+
+Do not claim a design is ATS-certified without testing it. ATS behaviour varies by vendor and employer configuration. Some university career centres recommend avoiding columns, tables, images and text boxes for maximum parsing reliability; other builders report successful testing of modern two-column layouts. CVForge should clearly label simple single-column designs as the conservative choice, keep text selectable, use semantic section headings, and offer a plain ATS export path.
+
+## Next product differentiators
+
+1. Reference-to-CV workflow: users upload a screenshot/PDF they have rights to use; CVForge extracts layout cues and applies an original, editable composition rather than copying proprietary assets.
+2. Job description matching: compare a CV with a pasted vacancy and show missing skills/keywords without inventing experience.
+3. CV quality coach: evidence-based checks for weak bullets, missing metrics, spelling, section order, length and contact completeness.
+4. Role-specific starting points and sample bullet prompts for graduates, career changers and experienced professionals.
+5. Cover letter builder and tailored CV variants.
+6. Import existing PDF/DOCX and map content into the structured editor.
+7. ATS-safe plain layout export and a separate visual portfolio-style export.
+
+These are product roadmap items, not claims that the current build already supports them.
