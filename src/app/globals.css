@@ -205,3 +205,31 @@
 .template-creative .resume-topline{height:5px;background:#9c6b83}
 .template-creative .resume-section h4{color:#9c6b83}
 @media(max-width:640px){.template-filters{margin-right:-2px}.template-search{margin-top:10px}.template-quantum,.template-aurora,.template-onyx,.template-meridian,.template-clinical,.template-stack,.template-split-rail,.template-ledger,.template-summit,.template-product{grid-template-columns:1fr 1.3fr;column-gap:9px}.template-caption small{white-space:normal;line-height:1.2}.mini-layout-mark{font-size:4px}}
+
+/* Distinct thumbnail silhouettes make the design gallery scannable before selection. */
+.template-classic .mini-head,.template-london .mini-head,.template-oxford .mini-head{display:block;border-bottom:2px solid #444;padding-bottom:7px}
+.template-classic .mini-photo,.template-london .mini-photo,.template-oxford .mini-photo{display:none}
+.template-classic .mini-head i:first-child,.template-oxford .mini-head i:first-child{background:#555}
+.template-nordic .mini-head{border:0}.template-nordic .mini-head i:first-child{background:#6f91a1}
+.template-cobalt .mini-head,.template-vanguard .mini-head,.template-executive .mini-head,.template-orbit .mini-head{background:#203d59;margin:-11px -9px 9px;padding:11px 9px 8px}
+.template-cobalt .mini-head i,.template-vanguard .mini-head i,.template-executive .mini-head i,.template-orbit .mini-head i{background:#c4d3df}
+.template-quantum .mini-head,.template-stack .mini-head,.template-aurora .mini-head,.template-meridian .mini-head,.template-clinical .mini-head,.template-ledger .mini-head,.template-split-rail .mini-head{border-bottom:1px solid #d8dfdb;padding-bottom:7px}
+.template-quantum .mini-body,.template-stack .mini-body,.template-aurora .mini-body,.template-meridian .mini-body,.template-clinical .mini-body,.template-ledger .mini-body,.template-split-rail .mini-body{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+.template-quantum .mini-photo,.template-stack .mini-photo{border-radius:0;background:#d9e5eb}
+.template-onyx .mini-head{background:#252a31;margin:-11px -9px 9px;padding:11px 9px 8px}
+.template-onyx .mini-head i{background:#b9c1c8}
+.template-summit .mini-body,.template-product .mini-body{grid-template-columns:1.5fr 1fr;column-gap:8px}
+.template-dev-terminal .mini-head{background:#182c2b;margin:-11px -9px 9px;padding:11px 9px 8px}
+.template-dev-terminal .mini-head i:first-child{background:#9de2a5}
+.template-dev-terminal .mini-photo{background:#37574b}
+.template-timeline .mini-body i:nth-child(odd){width:22%;height:5px;border-left:2px solid #577c9a;border-radius:0;background:transparent}
+.template-heritage .mini-head i:first-child{background:#8c694d}
+.template-strategy .mini-head i:first-child{background:#7b343b}
+.template-career-change .mini-head i:first-child{background:#62836e}
+.template-academic .mini-head,.template-oxford .mini-head{justify-content:center;text-align:center}
+.template-academic .mini-photo,.template-oxford .mini-photo{display:none}
+.template-portfolio .mini-head i:first-child{background:#9c6b83}
+.template-photo-profile .mini-photo{width:27px;height:29px;border-radius:50%}
+.template-compact .mini-resume{padding-top:7px}
+.template-compact .mini-body{gap:3px}
+.template-compact .mini-body i{height:1px}
