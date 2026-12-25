@@ -4,11 +4,11 @@ This checklist separates automated checks from account-backed integration checks
 
 ## Automated in CI
 
-- [ ] CV draft normalization and legacy-field migration tests pass.
-- [ ] CV schema validation tests pass, including UUID, URL, unknown-property, text-size and repeatable-section limits.
-- [ ] ESLint passes.
-- [ ] TypeScript type-check passes.
-- [ ] Next.js production build passes.
+- [x] CV draft normalization and legacy-field migration tests pass.
+- [x] CV schema validation tests pass, including UUID, URL, unknown-property, text-size and repeatable-section limits.
+- [x] ESLint passes.
+- [x] TypeScript type-check passes.
+- [x] Next.js production build passes.
 
 Run locally with:
 
@@ -34,7 +34,7 @@ npm run build
 
 - [ ] Create a CV and edit every single-value field.
 - [ ] Add, edit and remove multiple experience, education, project, certification and language entries.
-- [ ] Switch between all four templates and confirm the preview updates.
+- [ ] Switch between all twelve templates and confirm the preview updates.
 - [ ] Refresh during editing and confirm the latest local draft is restored.
 - [ ] Confirm cloud autosaves finish in order and an older save cannot overwrite newer content.
 - [ ] Open the same CV from a second signed-in browser session and verify cloud content.
